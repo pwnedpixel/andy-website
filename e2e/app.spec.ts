@@ -15,7 +15,12 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await expect(experience).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     await expect(experience).toHaveCSS('color', 'rgb(66, 66, 66)');
     await expect(page.getByRole('link', { name: 'My Resume' })).toHaveAttribute('href', /drive.google.com/);
-    await expect(page.locator('.fa-circle')).toHaveCount(50);
+    await expect(page.locator('.fa-circle')).toHaveCount(55);
+    const aiSkill = page.getByText('AI-assisted development', { exact: true });
+    await expect(aiSkill).toBeVisible();
+    const aiSkillRow = aiSkill.locator('..');
+    await expect(aiSkillRow.locator('.fa-circle.fa-solid')).toHaveCount(4);
+    await expect(aiSkillRow.locator('.fa-circle.fa-regular')).toHaveCount(1);
     const images = page.locator('.project-image');
     await expect(images).toHaveCount(7);
     for (const image of await images.all()) {
@@ -29,3 +34,13 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     expect(errors).toEqual([]);
   });
 }
+
+test('centers the Skills section and caps its width on wide screens', async ({ page }) => {
+  await page.setViewportSize({ width: 2560, height: 1440 });
+  await page.goto('/');
+
+  const skills = page.locator('app-skills .skills');
+  await expect(skills).toHaveCSS('width', '960px');
+  const bounds = await skills.boundingBox();
+  expect(bounds?.x).toBe(800);
+});

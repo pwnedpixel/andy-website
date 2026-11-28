@@ -46,6 +46,7 @@ export class SkillsComponent implements OnInit {
 		this.skills.push(new Skill('PySpark', 4));
 		this.skills.push(new Skill('SQL', 4));
 		this.skills.push(new Skill('Google Cloud', 4));
+		this.skills.push(new Skill('AI-assisted development', 4));
 		this.skills.push(new Skill('Postgres', 3));
 		this.skills.push(new Skill('Airflow', 3));
 		this.skills.push(new Skill('AWS', 3));
