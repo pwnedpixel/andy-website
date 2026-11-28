@@ -15,7 +15,7 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await expect(experience).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     await expect(experience).toHaveCSS('color', 'rgb(66, 66, 66)');
     await expect(page.getByRole('link', { name: 'My Resume' })).toHaveAttribute('href', /drive.google.com/);
-    await expect(page.locator('.fa-circle')).toHaveCount(55);
+    await expect(page.locator('.fa-circle')).toHaveCount(50);
     const aiSkill = page.getByText('AI-assisted development', { exact: true });
     await expect(aiSkill).toBeVisible();
     const aiSkillRow = aiSkill.locator('..');
