@@ -1,5 +1,7 @@
 .skills {
 	font-size: 1.2em;
+	max-width: 960px;
+	margin-inline: auto;
 	margin-bottom: 30px;
 }
 
